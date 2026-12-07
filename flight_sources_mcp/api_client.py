@@ -8,7 +8,7 @@ path. The connector normalizes each state row into one fix record with a
 deterministic identity (``fix_id`` = registration + report time), so the
 declared source maps each row onto the medulla geospatial-v1 :Fix class
 through its `ontology_class` hint (CONN-FLIGHT-SOURCES-MCP-R002); the
-connector never re-declares a domain class.
+connector never redeclares a domain class.
 """
 
 from __future__ import annotations
@@ -85,14 +85,20 @@ class Api:
         corners = {"lamin": lamin, "lomin": lomin, "lamax": lamax, "lomax": lomax}
         given = {name: value for name, value in corners.items() if value is not None}
         if given and len(given) != 4:
-            raise ValueError("a bounding box needs all four corners (lamin, lomin, lamax, lomax)")
+            raise ValueError(
+                "a bounding box needs all four corners (lamin, lomin, lamax, lomax)"
+            )
         if given:
             for name, value in given.items():
-                low, high = (-90.0, 90.0) if name in ("lamin", "lamax") else (-180.0, 180.0)
+                low, high = (
+                    (-90.0, 90.0) if name in ("lamin", "lamax") else (-180.0, 180.0)
+                )
                 if not low <= value <= high:
                     raise ValueError(f"{name} {value} is outside [{low:g}, {high:g}]")
             if given["lamin"] > given["lamax"] or given["lomin"] > given["lomax"]:
-                raise ValueError("the bounding box min corner must not exceed its max corner")
+                raise ValueError(
+                    "the bounding box min corner must not exceed its max corner"
+                )
         query = {**given, "begin": begin, "end": end}
         query = {name: value for name, value in query.items() if value is not None}
         document = self._http.get(STATES_PATH, params=query).json()
@@ -100,7 +106,6 @@ class Api:
         return {
             "time": sweep_time,
             "states": [
-                _state_record(row, sweep_time)
-                for row in document.get("states") or ()
+                _state_record(row, sweep_time) for row in document.get("states") or ()
             ],
         }

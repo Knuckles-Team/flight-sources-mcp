@@ -14,6 +14,6 @@ is required.
 Each state row becomes one `Fix` fact of the medulla geospatial-v1
 vocabulary through the declared source mapping, with a deterministic fix
 identity (registration plus the report time the source states) — the
-connector never re-declares a domain class, models aircraft positions (never
+connector never redeclares a domain class, models aircraft positions (never
 people), leaves track joining to the engine, and holds no retention code of
 its own. See `specs/flight-sources-mcp/`.

@@ -31,7 +31,7 @@ own.
   `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md`
   (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the
   stream maps onto `:Fix` under rule 1 ("positions are fixes"); it never
-  re-declares a domain class, and it never maps a person (rule 6).
+  redeclares a domain class, and it never maps a person (rule 6).
 - Binds the scion-sdk contract `specs/scion-source-ingest/contracts/
   geospatial-live-feed.md` (SCION-SOURCE-INGEST-R018): the source declaration
   and the `ontology_class` hint follow the geospatial live-feed family

@@ -3,7 +3,7 @@
 The flight stream maps onto the medulla geospatial-v1 vocabulary: one state
 row becomes one :Fix (MEDULLA-GEOSPATIAL-R001; the mapping contract's rule 1
 "positions are fixes") through the `ontology_class` hint, never by
-re-declaring the class here. Consecutive fixes of one asset join its :Track
+redeclaring the class here. Consecutive fixes of one asset join its :Track
 engine-side through :hasFix/:fixSequence — the connector holds no track code.
 The deterministic fix identity (registration plus the report time the source
 states) keeps one identity per registration per report, never per arrival.
