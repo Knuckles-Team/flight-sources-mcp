@@ -57,3 +57,58 @@ owns the OpenSky state-feed surface. The geospatial vocabulary this connector
 maps onto is owned by medulla (MEDULLA-GEOSPATIAL); the adapter family
 convention is owned by scion-sdk (SCION-SOURCE-INGEST-R018). This spec owns
 this connector's behavior against those contracts.
+
+## User Scenarios & Testing
+
+### User Story 1 - Read live aircraft positions (Priority: P1)
+
+An analyst agent reads the airborne aircraft of a region. It reports each position as the source reports it.
+
+**Given** no box, **When** the agent calls `flight_sources_get_states`, **Then** the result holds the sweep time and one fix record per state row.
+
+**Given** a box of four corners inside their ranges, **When** the agent calls the tool, **Then** the box and the window go to the feed as query parameters.
+
+**Given** a partial, out-of-range or inverted box, **When** the agent calls the tool, **Then** the call raises a ValueError that the contract names `PARTIAL_BOX`, `OUT_OF_RANGE_CORNER` or `INVERTED_BOX`, and it sends no request.
+
+**Given** a row with no position time, **When** the tool normalizes it, **Then** the fix time falls back to the last contact, then to the sweep time.
+
+### User Story 2 - Map positions onto the shared vocabulary (Priority: P2)
+
+A graph owner wants each state row to enter the world model as one `Fix`. The owner wants no second copy of the class.
+
+**Given** the source declaration, **When** the SDK loads it, **Then** it holds one stream that maps onto `Fix` through the `ontology_class` hint.
+
+**Given** the connector ontology, **When** the SDK serves it, **Then** it declares only the sync-run class and its stream property.
+
+### User Story 3 - Track aircraft, never people (Priority: P2)
+
+A privacy reviewer checks that no stream maps onto a person class.
+
+**Given** the sources, data locations and ontology, **When** the reviewer reads them, **Then** none holds a person class.
+
+### Edge Cases
+
+- A row with no position time and no last contact takes the sweep time as its fix time.
+- A feed document with no `states` array returns an empty list.
+- A box with equal min and max corners passes the guard; only a min corner above the max raises the `INVERTED_BOX` ValueError.
+- A row with neither a position time nor a last contact takes the sweep time, so a re-sweep gives it a new `fix_id`.
+- ADS-B data may be incomplete, delayed or spoofed; the connector reports positions as reported.
+
+## Requirements
+
+- **FR-001**: The connector serves one read tool with the box guard and the fix normalization. Rows: CONN-FLIGHT-SOURCES-MCP-R001.
+- **FR-002**: The declared source maps each state row onto `Fix`. Rows: CONN-FLIGHT-SOURCES-MCP-R002.
+- **FR-003**: The connector ontology declares sync bookkeeping only. Rows: CONN-FLIGHT-SOURCES-MCP-R003.
+- **FR-004**: The connector models aircraft and never a person. Rows: CONN-FLIGHT-SOURCES-MCP-R004.
+
+## Success Criteria
+
+- **SC-001**: An invalid box sends 0 requests, and a valid read returns 1 fix record per state row. Rows: CONN-FLIGHT-SOURCES-MCP-R001.
+- **SC-002**: The declared source set holds 1 stream onto `Fix`, and the ontology holds 1 class. Rows: CONN-FLIGHT-SOURCES-MCP-R002, CONN-FLIGHT-SOURCES-MCP-R003.
+- **SC-003**: Zero served declarations hold a person class. Rows: CONN-FLIGHT-SOURCES-MCP-R004.
+
+## Assumptions
+
+- The OpenSky anonymous tier serves the state document without a key.
+- The SDK serves one tool per `Api` method and owns the client and the source lifecycle. The SDK also serves a ValueError as an invalid-params error without the contract code.
+- The engine joins fixes into tracks and enforces retention; the connector does neither.

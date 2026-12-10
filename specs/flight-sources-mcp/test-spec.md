@@ -13,3 +13,12 @@
 SDK-generated behavior tests (fleet name, content, ontology, source, startup,
 version) run from the SDK pytest plugin in any environment that installs it;
 this repository copies none of them.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-FLIGHT-SOURCES-MCP-R001` | `CONN-FLIGHT-SOURCES-MCP-R001` (a partial, out-of-range or inverted box raises a ValueError before any request; the contract names the codes) | n/a: the SDK client factory owns the missing base URL; the read needs no key | n/a: each read is stateless and holds no shared state | n/a: the read returns the whole document or raises; a row never half-normalizes | `CONN-FLIGHT-SOURCES-MCP-R001` (the fix identity is registration plus report time, so a repeat read mints no second identity when the row states a position time or a last contact) | n/a: the connector sets no timeout and no limit of its own | n/a: the feed is a public document and the surface is read-only | n/a: the connector stores nothing; the row layout follows the documented column order |
+| `CONN-FLIGHT-SOURCES-MCP-R002` | n/a: the declaration takes no input | `CONN-FLIGHT-SOURCES-MCP-R001` (the declared tool must exist) | n/a: the declaration is immutable | n/a: the declaration loads whole or not at all | `CONN-FLIGHT-SOURCES-MCP-R001` (a stable `fix_id` makes a re-sweep idempotent for a row that states a time) | n/a: bounded sweeps belong to the SDK source lifecycle | n/a: the declaration holds no credential | `CONN-FLIGHT-SOURCES-MCP-R002` (the schema version and the hint pin the mapping) |
+| `CONN-FLIGHT-SOURCES-MCP-R003` | n/a: the ontology takes no input | n/a: the ontology is a bundled file | n/a: the ontology is immutable | n/a: the file loads whole or not at all | n/a: serving is a pure read | n/a: no I/O beyond the bundled file | n/a: the ontology holds no credential | `CONN-FLIGHT-SOURCES-MCP-R003` (no domain class, so a vocabulary move never changes stored data) |
+| `CONN-FLIGHT-SOURCES-MCP-R004` | n/a: the boundary takes no input | n/a: the boundary needs no dependency | n/a: the declarations are immutable | n/a: the declarations load whole | n/a: serving is a pure read | n/a: no I/O | `CONN-FLIGHT-SOURCES-MCP-R004` (no served declaration maps a person) | n/a: the boundary holds in every version |
