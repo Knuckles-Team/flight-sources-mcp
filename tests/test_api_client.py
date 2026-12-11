@@ -7,6 +7,7 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from scion_sdk.exceptions import RefusalError
 
 from flight_sources_mcp.api_client import Api
 from flight_sources_mcp.connector_contracts import LOCATIONS
@@ -60,19 +61,32 @@ def test_the_states_read_calls_the_document_endpoint() -> None:
 # spec: CONN-FLIGHT-SOURCES-MCP-R001
 @pytest.mark.spec("CONN-FLIGHT-SOURCES-MCP-R001")
 @pytest.mark.parametrize(
-    "kwargs",
+    ("kwargs", "reason"),
     [
-        {"lamin": 50.0},
-        {"lamin": 50.0, "lomin": 3.0, "lamax": 55.0},
-        {"lamin": 91.0, "lomin": 3.0, "lamax": 92.0, "lomax": 4.0},
-        {"lamin": 50.0, "lomin": 181.0, "lamax": 55.0, "lomax": 182.0},
-        {"lamin": 55.0, "lomin": 3.0, "lamax": 50.0, "lomax": 4.0},
-        {"lamin": 50.0, "lomin": 4.0, "lamax": 55.0, "lomax": 3.0},
+        ({"lamin": 50.0}, "PARTIAL_BOX"),
+        ({"lamin": 50.0, "lomin": 3.0, "lamax": 55.0}, "PARTIAL_BOX"),
+        (
+            {"lamin": 91.0, "lomin": 3.0, "lamax": 92.0, "lomax": 4.0},
+            "OUT_OF_RANGE_CORNER",
+        ),
+        (
+            {"lamin": 50.0, "lomin": 181.0, "lamax": 55.0, "lomax": 182.0},
+            "OUT_OF_RANGE_CORNER",
+        ),
+        (
+            {"lamin": 55.0, "lomin": 3.0, "lamax": 50.0, "lomax": 4.0},
+            "INVERTED_BOX",
+        ),
+        (
+            {"lamin": 50.0, "lomin": 4.0, "lamax": 55.0, "lomax": 3.0},
+            "INVERTED_BOX",
+        ),
     ],
 )
-def test_an_invalid_bounding_box_refuses(kwargs: dict[str, float]) -> None:
-    with pytest.raises(ValueError):
+def test_an_invalid_bounding_box_refuses(kwargs: dict[str, float], reason: str) -> None:
+    with pytest.raises(RefusalError) as caught:
         Api(MagicMock()).get_states(**kwargs)
+    assert caught.value.reason == reason
 
 
 # spec: CONN-FLIGHT-SOURCES-MCP-R001

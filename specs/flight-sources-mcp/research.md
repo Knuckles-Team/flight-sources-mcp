@@ -62,7 +62,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - D-1: Licence refusal for a disallowed use class stays in the engine.
 - D-2: The code is the fact, and the aircraft address serves as the registration.
 - D-3: The code is the fact for the token, and the service note needs its own fix.
-- D-4: The connector keeps the contract codes as declared names and raises ValueError, because the SDK offers no code mapping.
+- D-4: The connector keeps the contract codes as declared names and raises ValueError, because the SDK offers no code mapping. (Superseded by CONN-FLIGHT-SOURCES-MCP-R005: SDK 0.16 ships `RefusalError`, so the declared refusals now ride the typed-refusal exception and carry their codes.)
 - D-5: The resolver claim rests on the connector source docstring and the cross-repo row, and the cross-repo index checks it later.
 
 ## SDK refusal mapping
