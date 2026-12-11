@@ -68,7 +68,7 @@ An analyst agent reads the airborne aircraft of a region. It reports each positi
 
 **Given** a box of four corners inside their ranges, **When** the agent calls the tool, **Then** the box and the window go to the feed as query parameters.
 
-**Given** a partial, out-of-range or inverted box, **When** the agent calls the tool, **Then** the call raises a ValueError that the contract names `PARTIAL_BOX`, `OUT_OF_RANGE_CORNER` or `INVERTED_BOX`, and it sends no request.
+**Given** a partial, out-of-range or inverted box, **When** the agent calls the tool, **Then** the call raises the typed-refusal exception `RefusalError` that the contract names `PARTIAL_BOX`, `OUT_OF_RANGE_CORNER` or `INVERTED_BOX`, and it sends no request.
 
 **Given** a row with no position time, **When** the tool normalizes it, **Then** the fix time falls back to the last contact, then to the sweep time.
 
@@ -90,7 +90,7 @@ A privacy reviewer checks that no stream maps onto a person class.
 
 - A row with no position time and no last contact takes the sweep time as its fix time.
 - A feed document with no `states` array returns an empty list.
-- A box with equal min and max corners passes the guard; only a min corner above the max raises the `INVERTED_BOX` ValueError.
+- A box with equal min and max corners passes the guard; only a min corner above the max raises the `INVERTED_BOX` typed refusal.
 - A row with neither a position time nor a last contact takes the sweep time, so a re-sweep gives it a new `fix_id`.
 - ADS-B data may be incomplete, delayed or spoofed; the connector reports positions as reported.
 
