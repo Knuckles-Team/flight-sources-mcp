@@ -79,3 +79,4 @@ Fact: the SDK invokes an `Api` method with no exception handler (`scion_sdk/mcp/
 - R-4: The repeat-read idempotency claim fails for a row with no time, whose identity takes the sweep time. Closed by: CONN-FLIGHT-SOURCES-MCP-R001.
 - R-5: The contract text said the SDK resolver accepts `Fix`, and the installed SDK 0.15.1 holds no such resolver. Closed by: decided D-5.
 - R-6: The rows said the SDK client sets the request timeout, and no cited code shows it. Closed by: CONN-FLIGHT-SOURCES-MCP-R001.
+- The hosting rule and the digest reference implementation are owned in pipelines (PIPE-PAGES-R071): CONN-FLIGHT-SOURCES-MCP-R006 and CONN-FLIGHT-SOURCES-MCP-R007 consume them by reference; this connector commits the scene sources, the digest record and the README embed.

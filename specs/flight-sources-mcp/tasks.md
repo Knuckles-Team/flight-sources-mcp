@@ -9,3 +9,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R001 description`. Order is prod
 - [x] T003 [US2] CONN-FLIGHT-SOURCES-MCP-R003 The ontology declares lifecycle bookkeeping only.
 - [x] T004 [US3] CONN-FLIGHT-SOURCES-MCP-R004 The ethics boundary: aircraft positions, never people.
 - [x] T005 [US1] CONN-FLIGHT-SOURCES-MCP-R005 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [ ] T006 [US1] CONN-FLIGHT-SOURCES-MCP-R006 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T007 [US1] CONN-FLIGHT-SOURCES-MCP-R007 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
+- [ ] T008 [US1] CONN-FLIGHT-SOURCES-MCP-R008 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T009 [US1] CONN-FLIGHT-SOURCES-MCP-R009 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
